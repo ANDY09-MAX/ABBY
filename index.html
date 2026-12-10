@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABBY - Mi galaxia</title>
+
+<!-- TIPOGRAFÍAS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #03000e;
+    font-family: Arial, sans-serif;
+    perspective: 1200px;
+}
+
+/* FONDO GALÁCTICO */
+.galaxia {
+    position: fixed;
+    inset: -30%;
+    background:
+        radial-gradient(ellipse at 50% 50%, #461071 0%, transparent 35%),
+        radial-gradient(ellipse at 15% 25%, #57108d 0%, transparent 30%),
+        radial-gradient(ellipse at 85% 65%, #172b83 0%, transparent 35%),
+        radial-gradient(ellipse at 50% 100%, #8c146d 0%, transparent 30%),
+        #03000e;
+    animation: galaxia 30s ease-in-out infinite alternate;
+}
+
+@keyframes galaxia {
+    from { transform: scale(1.1) rotate(0deg); }
+    to { transform: scale(1.5) rotate(8deg); }
+}
+
+/* NEBULOSAS */
+.nube {
+    position: absolute;
+    width: 650px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    pointer-events: none;
+    animation: nube 15s ease-in-out infinite alternate;
+}
+
+.nube1 {
+    background: #a000ff;
+    top: 5%;
+    left: -10%;
+}
+
+.nube2 {
+    background: #ff168f;
+    right: -10%;
+    bottom: 5%;
+    animation-delay: -5s;
+}
+
+.nube3 {
+    background: #283dff;
+    left: 35%;
+    bottom: -15%;
+    animation-delay: -8s;
+}
+
+.nube4 {
+    background: #ec42c8;
+    right: 20%;
+    top: -20%;
+    animation-delay: -3s;
+}
+
+@keyframes nube {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(100px,-60px) scale(1.3); }
+}
+
+/* ESTRELLAS */
+.estrellas {
+    position: absolute;
+    inset: -100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 90px 80px, white, transparent),
+        radial-gradient(2px 2px at 160px 140px, #ffb8ff, transparent),
+        radial-gradient(1px 1px at 240px 40px, white, transparent),
+        radial-gradient(2px 2px at 300px 180px, #b8c8ff, transparent);
+    background-size: 350px 250px;
+    animation: estrellas 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes estrellas {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
+}
+
+/* PARTÍCULAS */
+.particula {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px white;
+    animation: brillar 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes brillar {
+    from {
+        opacity: .15;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+/* DESTELLOS GRANDES */
+.destello {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        0 0 10px white,
+        0 0 25px #d56aff,
+        0 0 40px #a000ff;
+    animation: destellar 3s infinite alternate;
+}
+
+@keyframes destellar {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.7); }
+}
+
+/* ESCENA 3D */
+.escena {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    transition: transform .2s ease-out;
+}
+
+/* ÓRBITAS */
+.orbita {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(255,130,255,.3);
+    border-radius: 50%;
+    transform: rotateX(70deg);
+    box-shadow: 0 0 15px rgba(194,50,255,.3);
+    pointer-events: none;
+}
+
+.orbita2 {
+    width: 650px;
+    height: 650px;
+    border-color: rgba(100,130,255,.25);
+    transform: rotateX(70deg) rotateZ(35deg);
+}
+
+.orbita3 {
+    width: 850px;
+    height: 850px;
+    border-color: rgba(255,80,200,.2);
+    transform: rotateX(70deg) rotateZ(-25deg);
+}
+
+.orbita4 {
+    width: 1050px;
+    height: 1050px;
+    border-color: rgba(170,100,255,.12);
+    transform: rotateX(70deg) rotateZ(55deg);
+}
+
+/* CORAZÓN */
+.corazon {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    transform: rotate(-45deg);
+    background: linear-gradient(135deg,#ff66e8,#a122ff);
+    box-shadow:
+        0 0 25px #ff35d9,
+        0 0 65px #bd25ff,
+        0 0 120px #8c20ff;
+    animation: latido 2s ease-in-out infinite;
+    z-index: 5;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.corazon::before {
+    top: -72px;
+    left: 0;
+}
+
+.corazon::after {
+    left: 72px;
+    top: 0;
+}
+
+@keyframes latido {
+    0%,100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.12); }
+}
+
+/* TIPOGRAFÍA ABBY */
+.texto {
+    position: absolute;
+    z-index: 10;
+    text-align: center;
+    transform: translateZ(130px);
+    width: 100%;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.texto h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    line-height: 1.3;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #ffd9ff 25%,
+        #ed8bff 48%,
+        #a84bff 70%,
+        #ffffff 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(255,255,255,.35);
+
+    filter: drop-shadow(0 0 8px #ff7bf2)
+            drop-shadow(0 0 20px #bd39ff)
+            drop-shadow(0 0 40px #8700ff);
+
+    animation: brilloTexto 3s ease-in-out infinite alternate;
+}
+
+.texto h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-top: 12px;
+    font-size: clamp(12px, 2.5vw, 23px);
+    letter-spacing: 7px;
+    font-weight: 700;
+    color: #ffd5ff;
+    text-shadow:
+        0 0 10px #ff4bdc,
+        0 0 25px #bd39ff,
+        0 0 45px #8500ff;
+}
+
+@keyframes brilloTexto {
+    from {
+        filter: drop-shadow(0 0 8px #ff7bf2)
+                drop-shadow(0 0 20px #bd39ff);
+    }
+    to {
+        filter: drop-shadow(0 0 15px white)
+                drop-shadow(0 0 35px #ff40df)
+                drop-shadow(0 0 60px #8700ff);
+    }
+}
+
+/* PLANETAS GENERALES */
+.planeta {
+    position: absolute;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    box-shadow: inset -15px -10px 25px rgba(0,0,0,.65);
+    animation: flotar 8s ease-in-out infinite;
+}
+
+/* PLANETA 1 */
+.p1 {
+    width: 75px;
+    height: 75px;
+    background: radial-gradient(circle at 30% 25%,#ffb0f5,#b22bce 55%,#3a075f);
+    top: 15%;
+    left: 20%;
+    box-shadow: 0 0 25px #e44bff,inset -15px -10px 25px #31054b;
+}
+
+/* JÚPITER */
+.p2 {
+    width: 110px;
+    height: 110px;
+    right: 15%;
+    top: 25%;
+    background: radial-gradient(circle at 30% 25%,#fff0c9,#dba16d 25%,#b66b43 55%,#542b22);
+    box-shadow: 0 0 25px rgba(226,145,91,.5),inset -15px -10px 25px #3a1710;
+    overflow: hidden;
+}
+
+.p2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        rgba(100,43,25,.45) 8px,
+        rgba(255,220,175,.35) 14px,
+        transparent 22px
+    );
+    transform: rotate(-12deg);
+}
+
+.p2::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 13px;
+    border-radius: 50%;
+    background: #a94b32;
+    top: 58%;
+    left: 48%;
+    box-shadow: inset 0 0 5px #71301f;
+}
+
+/* PLANETA 3 */
+.p3 {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle at 30% 25%,#ffd0ec,#ff4b9c 60%,#6b124a);
+    bottom: 18%;
+    left: 18%;
+    box-shadow: 0 0 25px #ff4bba,inset -10px -8px 20px #50122e;
+    animation-delay: -2s;
+}
+
+/* PLANETA 4 */
+.p4 {
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at 30% 25%,#d4b1ff,#7134c8 60%,#23064b);
+    bottom: 15%;
+    right: 20%;
+    box-shadow: 0 0 25px #a64aff,inset -15px -10px 25px #23064b;
+    animation-delay: -4s;
+}
+
+/* PLANETA 5 - AZUL */
+.p5 {
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle at 30% 25%,#c6f6ff,#2385d7,#071c63);
+    top: 12%;
+    right: 38%;
+    box-shadow: 0 0 25px #36aaff;
+    animation-delay: -3s;
+}
+
+/* PLANETA 6 - VERDE */
+.p6 {
+    width: 65px;
+    height: 65px;
+    background: radial-gradient(circle at 30% 25%,#d3ffb5,#43b77c,#07543b);
+    top: 55%;
+    left: 8%;
+    box-shadow: 0 0 25px #36ffae;
+    animation-delay: -5s;
+}
+
+/* PLANETA 7 - DORADO */
+.p7 {
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle at 30% 25%,#fff4b5,#e5a62d,#75410a);
+    top: 70%;
+    left: 38%;
+    box-shadow: 0 0 20px #ffbd50;
+    animation-delay: -1s;
+}
+
+/* PLANETA 8 - CELESTE */
+.p8 {
+    width: 58px;
+    height: 58px;
+    background: radial-gradient(circle at 30% 25%,#e0f9ff,#55bde9,#174d99);
+    top: 30%;
+    left: 5%;
+    box-shadow: 0 0 25px #63caff;
+    animation-delay: -6s;
+}
+
+/* PLANETA 9 - ROJO */
+.p9 {
+    width: 42px;
+    height: 42px;
+    background: radial-gradient(circle at 30% 25%,#ffc0a0,#db563e,#671b29);
+    bottom: 12%;
+    right: 7%;
+    box-shadow: 0 0 22px #ff674d;
+    animation-delay: -2s;
+}
+
+/* PLANETA 10 - LILA */
+.p10 {
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 25%,#fff0ff,#ce72ff,#5c1794);
+    top: 8%;
+    left: 50%;
+    box-shadow: 0 0 20px #db75ff;
+    animation-delay: -4s;
+}
+
+/* PLANETA 11 - TURQUESA */
+.p11 {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 25%,#d4fff7,#2cb6a9,#075b73);
+    bottom: 35%;
+    right: 8%;
+    box-shadow: 0 0 22px #48ffe1;
+    animation-delay: -7s;
+}
+
+/* PLANETA 12 - ROSA */
+.p12 {
+    width: 34px;
+    height: 34px;
+    background: radial-gradient(circle at 30% 25%,#fff0f8,#ed66a9,#81165d);
+    top: 42%;
+    right: 4%;
+    box-shadow: 0 0 18px #ff70bd;
+    animation-delay: -3s;
+}
+
+/* ANILLOS */
+.anillado::after {
+    content: "";
+    position: absolute;
+    width: 155%;
+    height: 45%;
+    left: -27%;
+    top: 28%;
+    border: 4px solid rgba(255,205,255,.8);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    box-shadow: 0 0 12px #db77ff, inset 0 0 8px #db77ff;
+}
+
+/* ANIMACIÓN PLANETAS */
+@keyframes flotar {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -30px; }
+}
+
+/* COMETAS */
+.cometa {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 20px 5px #c77bff;
+    animation: cometa 7s linear infinite;
+}
+
+.cometa::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg,white,transparent);
+    transform: translate(-120px,3px);
+}
+
+.cometa2 {
+    animation-delay: -3s;
+    animation-duration: 11s;
+}
+
+@keyframes cometa {
+    from { translate: 100vw -30vh; }
+    to { translate: -30vw 100vh; }
+}
+
+/* REPRODUCTOR */
+.reproductor {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    background: rgba(20,5,45,.85);
+    border: 1px solid #d34cff;
+    border-radius: 50px;
+    box-shadow: 0 0 20px #a000ff;
+    backdrop-filter: blur(12px);
+    color: white;
+}
+
+#btnMusica {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ed48e8,#7435ff);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #d000ff;
+}
+
+.info-musica {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.info-musica small {
+    color: #e5aaff;
+}
+
+#volumen {
+    width: 75px;
+    accent-color: #db53ff;
+    cursor: pointer;
+}
+
+/* MÓVILES */
+@media(max-width:600px) {
+    .texto h1 {
+        letter-spacing: 5px;
+        font-size: 48px;
+    }
+
+    .texto h2 {
+        letter-spacing: 3px;
+    }
+
+    .orbita { width: 330px; height: 330px; }
+    .orbita2 { width: 470px; height: 470px; }
+    .orbita3 { width: 600px; height: 600px; }
+    .orbita4 { width: 720px; height: 720px; }
+
+    .corazon {
+        transform: rotate(-45deg) scale(.7);
+    }
+
+    .reproductor {
+        width: 92%;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px;
+        bottom: 12px;
+    }
+
+    #volumen {
+        width: 55px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FONDO -->
+<div class="galaxia"></div>
+
+<div class="nube nube1"></div>
+<div class="nube nube2"></div>
+<div class="nube nube3"></div>
+<div class="nube nube4"></div>
+
+<div class="estrellas"></div>
+
+<!-- ESCENA -->
+<div class="escena" id="escena">
+
+    <!-- ÓRBITAS -->
+    <div class="orbita"></div>
+    <div class="orbita orbita2"></div>
+    <div class="orbita orbita3"></div>
+    <div class="orbita orbita4"></div>
+
+    <!-- PLANETAS -->
+    <div class="planeta p1"></div>
+    <div class="planeta p2"></div>
+    <div class="planeta p3"></div>
+    <div class="planeta p4 anillado"></div>
+    <div class="planeta p5"></div>
+    <div class="planeta p6"></div>
+    <div class="planeta p7"></div>
+    <div class="planeta p8 anillado"></div>
+    <div class="planeta p9"></div>
+    <div class="planeta p10"></div>
+    <div class="planeta p11"></div>
+    <div class="planeta p12"></div>
+
+    <!-- CORAZÓN -->
+    <div class="corazon"></div>
+
+    <!-- NOMBRE -->
+    <div class="texto">
+        <h1>ABBY</h1>
+        <h2>LA MÁS CRACK</h2>
+    </div>
+
+    <!-- COMETAS -->
+    <div class="cometa"></div>
+     <div class="cometa"></div>
+      <div class="cometa"></div>
+       <div class="cometa"></div>
+        <div class="cometa"></div>
+         <div class="cometa"></div>
+    <div class="cometa cometa2"></div>
+
+</div>
+
+<!-- REPRODUCTOR DE MÚSICA -->
+<div class="reproductor">
+
+    <button id="btnMusica" onclick="alternarMusica()">▶</button>
+
+    <div class="info-musica">
+        <span>♫ Música para Abby</span>
+        <small id="estadoMusica">Pausada</small>
+    </div>
+
+    <input
+        type="range"
+        id="volumen"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+    >
+
+</div>
+
+<audio id="musica" loop>
+    <source src="Coldplay - A Sky Full Of Stars (Official audio).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* CREAR 350 ESTRELLAS */
+for (let i = 0; i < 350; i++) {
+
+    const estrella = document.createElement("div");
+
+    estrella.className = "particula";
+    estrella.style.left = Math.random() * 100 + "%";
+    estrella.style.top = Math.random() * 100 + "%";
+
+    const tamano = Math.random() * 2 + 1;
+
+    estrella.style.width = tamano + "px";
+    estrella.style.height = tamano + "px";
+
+    estrella.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    estrella.style.animationDuration =
+        (1 + Math.random() * 4) + "s";
+
+    document.body.appendChild(estrella);
+}
+
+/* CREAR DESTELLOS */
+for (let i = 0; i < 35; i++) {
+
+    const destello = document.createElement("div");
+
+    destello.className = "destello";
+    destello.style.left = Math.random() * 100 + "%";
+    destello.style.top = Math.random() * 100 + "%";
+
+    destello.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    document.body.appendChild(destello);
+}
+
+/* MOVIMIENTO 3D */
+const escena = document.getElementById("escena");
+
+document.addEventListener("mousemove", (e) => {
+
+    const x =
+        (e.clientX / window.innerWidth - .5) * 12;
+
+    const y =
+        (e.clientY / window.innerHeight - .5) * -12;
+
+    escena.style.transform =
+        `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+/* MÚSICA */
+const musica = document.getElementById("musica");
+const botonMusica = document.getElementById("btnMusica");
+const estadoMusica = document.getElementById("estadoMusica");
+const volumen = document.getElementById("volumen");
+
+musica.volume = 0.5;
+
+/* REPRODUCIR / PAUSAR */
+function alternarMusica() {
+
+    if (musica.paused) {
+
+        musica.play().then(() => {
+
+            botonMusica.textContent = "Ⅱ";
+            estadoMusica.textContent = "Reproduciendo";
+
+        }).catch(() => {
+
+            estadoMusica.textContent = "No se pudo reproducir";
+
+        });
+
+    } else {
+
+        musica.pause();
+
+    }
+}
+
+/* VOLUMEN */
+volumen.addEventListener("input", () => {
+    musica.volume = Number(volumen.value);
+});
+
+/* ESTADOS */
+musica.addEventListener("pause", () => {
+    botonMusica.textContent = "▶";
+    estadoMusica.textContent = "Pausada";
+});
+
+musica.addEventListener("play", () => {
+    botonMusica.textContent = "Ⅱ";
+    estadoMusica.textContent = "Reproduciendo";
+});
+
+</script>
+
+</body>
+</html>
